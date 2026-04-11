@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusSkill Admin Dashboard - Overview of platform statistics">
+  <title>Dashboard | CampusSkill Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+  <link rel="stylesheet" href="css/style.css">
+
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo"><img src="assets/logo.svg" alt="CampusSkill Logo" class="logo-img"></div>
+        <div>
+          <div class="sidebar-title">CampusSkill</div>
+          <div class="sidebar-subtitle">Admin Panel</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-label">Main Menu</div>
+        <a href="dashboard.html" class="nav-item active">
+          <span class="material-symbols-outlined nav-icon">bar_chart</span> Dashboard
+        </a>
+        <a href="users.html" class="nav-item">
+          <span class="material-symbols-outlined nav-icon">group</span> Users
+        </a>
+        <a href="orders.html" class="nav-item">
+          <span class="material-symbols-outlined nav-icon">inventory_2</span> Orders
+        </a>
+        <a href="services.html" class="nav-item">
+          <span class="material-symbols-outlined nav-icon">build</span> Services
+        </a>
+        <a href="categories.html" class="nav-item">
+          <span class="material-symbols-outlined nav-icon">category</span> Categories
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" class="nav-item logout-btn" id="logout-btn">
+          <span class="material-symbols-outlined nav-icon">logout</span> Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Navbar -->
+      <header class="top-navbar">
+        <div class="navbar-left">
+          <button class="menu-toggle" id="menu-toggle">☰</button>
+          <h1 class="page-title"><span class="material-symbols-outlined"
+              style="vertical-align: middle;">bar_chart</span> <span>Dashboard</span></h1>
+        </div>
+        <div class="navbar-right">
+          <div class="admin-badge">
+            <div class="admin-avatar">A</div>
+            <div class="admin-info">
+              <div class="admin-name">Admin</div>
+              <div class="admin-role">Super Admin</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <!-- Stats Grid -->
+        <div class="stats-grid" id="stats-container">
+          <div class="loading-overlay">
+            <div class="spinner"></div>
+            <span class="loading-text">Loading statistics...</span>
+          </div>
+        </div>
+
+        <!-- Recent Users Table -->
+        <div class="table-card slide-up" style="animation-delay: 0.25s;">
+          <div class="table-header">
+            <h3><span class="material-symbols-outlined" style="vertical-align: sub; margin-right: 4px;">group</span>
+              Recent Users</h3>
+            <a href="users.html" class="btn btn-outline btn-sm">View All →</a>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Department</th>
+                  <th>Completed Orders</th>
+                  <th>Score</th>
+                  <th>Joined</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recent-users-body">
+                <tr>
+                  <td colspan="8" class="text-center text-muted" style="padding:30px;">
+                    <div class="spinner" style="margin:0 auto;"></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>initDashboard();</script>
+</body>
+
+</html>
